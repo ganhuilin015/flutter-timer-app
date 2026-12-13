@@ -7,6 +7,7 @@ class DetailScreenLayout extends StatelessWidget {
   final Widget bottomContent;
   final Color panelColor;
   final double heightFactor;
+  final Alignment centerAlignment;
 
   const DetailScreenLayout({
     super.key,
@@ -16,6 +17,7 @@ class DetailScreenLayout extends StatelessWidget {
     required this.bottomContent,
     required this.panelColor,
     this.heightFactor = 0.82,
+    this.centerAlignment = Alignment.center,
   });
 
   @override
@@ -41,7 +43,12 @@ class DetailScreenLayout extends StatelessWidget {
                   child: Column(
                     children: [
                       header,
-                      Expanded(child: Center(child: centerContent)),
+                      Expanded(
+                        child: Align(
+                          alignment: centerAlignment,
+                          child: centerContent,
+                        ),
+                      ),
                       bottomContent,
                     ],
                   ),

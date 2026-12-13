@@ -17,10 +17,7 @@ class StopwatchProvider extends ChangeNotifier {
   List<StopwatchEntry> get stopwatches => _box.values.toList();
 
   void _startTicker() {
-    _ticker = Timer.periodic(
-      const Duration(milliseconds: 50),
-      (_) => _tick(),
-    );
+    _ticker = Timer.periodic(const Duration(milliseconds: 50), (_) => _tick());
   }
 
   void _tick() {
@@ -30,10 +27,9 @@ class StopwatchProvider extends ChangeNotifier {
     for (final sw in _box.values) {
       if (sw.isRunning && sw.startedAt != null) {
         sw.elapsedMilliseconds =
-            sw.accumulatedMs +
-            now.difference(sw.startedAt!).inMilliseconds;
+            sw.accumulatedMs + now.difference(sw.startedAt!).inMilliseconds;
 
-        sw.save(); 
+        sw.save();
         changed = true;
       }
     }
@@ -43,30 +39,6 @@ class StopwatchProvider extends ChangeNotifier {
 
   List<StopwatchEntry> get sortedStopwatches {
     final list = _box.values.toList();
-
-    final anyRunning = list.any((s) => s.isRunning);
-
-    if (anyRunning) {
-      int priority(StopwatchEntry s) {
-        if (s.isRunning) return 0;
-        if (s.elapsedMilliseconds > 0) return 1;
-        return 2;
-      }
-
-      list.sort((a, b) {
-        final p = priority(a).compareTo(priority(b));
-        if (p != 0) return p;
-
-        if (a.isRunning && b.isRunning) {
-          return (b.startedAt ?? DateTime(0))
-              .compareTo(a.startedAt ?? DateTime(0));
-        }
-
-        return a.elapsedMilliseconds.compareTo(b.elapsedMilliseconds);
-      });
-
-      return list;
-    }
 
     list.sort((a, b) {
       final nameA = a.name.trim();
@@ -90,6 +62,15 @@ class StopwatchProvider extends ChangeNotifier {
 
   Future<void> addStopwatch(StopwatchEntry entry) async {
     await _box.put(entry.id, entry);
+    notifyListeners();
+  }
+
+  Future<void> updateStopwatch(String id, {required String name}) async {
+    final stopwatch = _box.get(id);
+    if (stopwatch == null) return;
+
+    stopwatch.name = name;
+    await stopwatch.save();
     notifyListeners();
   }
 
@@ -141,8 +122,7 @@ class StopwatchProvider extends ChangeNotifier {
     final sw = _box.get(id);
     if (sw == null || !sw.isRunning) return;
 
-    final lastTotal =
-        sw.laps.isEmpty ? 0 : sw.laps.last.totalMilliseconds;
+    final lastTotal = sw.laps.isEmpty ? 0 : sw.laps.last.totalMilliseconds;
 
     sw.laps.add(
       LapEntry(

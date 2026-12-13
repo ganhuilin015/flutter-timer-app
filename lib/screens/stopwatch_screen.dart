@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:timer/providers/theme_provider.dart';
-import 'package:timer/widgets/color_filter.dart';
 import 'package:timer/widgets/empty_state.dart';
 import 'package:timer/widgets/native_ad.dart';
 
@@ -19,22 +18,12 @@ class StopwatchScreen extends StatefulWidget {
   State<StopwatchScreen> createState() => _StopwatchScreenState();
 }
 class _StopwatchScreenState extends State<StopwatchScreen> {
-  String? selectedColor;
-
-
   @override
   Widget build(BuildContext context) {
     final color = context.watch<ThemeProvider>();
     return Consumer<StopwatchProvider>(
       builder: (context, provider, _) {
-        final stopwatches = selectedColor == null
-            ? provider.sortedStopwatches
-            : provider.sortedStopwatches
-                .where(
-                  (stopwatch) =>
-                      stopwatch.color == selectedColor,
-                )
-                .toList();
+        final stopwatches = provider.sortedStopwatches;
         return Scaffold(
           backgroundColor: color.surface(context),
           body: SafeArea(
@@ -44,16 +33,6 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
                   title: 'STOPWATCH',
                   subtitle:
                       '${stopwatches.where((s) => s.isRunning).length} running',
-                  actions: [
-                    ColorFilterButton(
-                      selectedColor: selectedColor,
-                      onChanged: (newColor) {
-                        setState(() {
-                          selectedColor = newColor;
-                        });
-                      },
-                    ),
-                  ],
                 ),
 
                 Expanded(

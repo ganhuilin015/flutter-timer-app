@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:timer/providers/theme_provider.dart';
+import 'package:timer/screens/stopwatch_detail_screen.dart';
+import 'package:timer/widgets/action_card_layout.dart';
 import 'package:timer/widgets/circle_button.dart';
 import '../models/stopwatch_entry.dart';
 import '../providers/stopwatch_provider.dart';
-import '../utils/color_utils.dart';
+import 'add_stopwatch_sheet.dart';
 
 class StopwatchCard extends StatefulWidget {
   final StopwatchEntry entry;
@@ -15,305 +17,146 @@ class StopwatchCard extends StatefulWidget {
 }
 
 class _StopwatchCardState extends State<StopwatchCard> {
-  bool _showLaps = false;
-
   @override
   Widget build(BuildContext context) {
     final entry = widget.entry;
-    final color = hexToColor(entry.color);
     final provider = context.read<StopwatchProvider>();
     final themeColor = context.watch<ThemeProvider>();
+    final color = themeColor.primary(context);
 
-    return Dismissible(
-      key: ValueKey(entry.id),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        decoration: BoxDecoration(
-          color: themeColor.error(context),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Icon(
-          Icons.delete_outline_rounded,
-          color: themeColor.onError(context),
-        ),
-      ),
-      onDismissed: (_) => provider.removeStopwatch(entry.id),
-      child: Container(
+    return ActionCardShell(
+      itemId: entry.id,
+      onEdit: () => _showEditSheet(context),
+      onDelete: () => provider.removeStopwatch(entry.id),
+      onTap: () => _openStopwatchScreen(context),
+      cardColor: entry.isRunning
+          ? themeColor.seedColor.withOpacity(0.1)
+          : themeColor.secondary(context),
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          color: themeColor.secondary(context),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Stack(
           children: [
-            if (entry.name.trim().isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 12, left: 20, right: 16),
-                child: Text(
-                  entry.name,
-                  style: TextStyle(
-                    color: themeColor.onSurface(context),
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
             Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
+              padding: const EdgeInsets.only(right: 66),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      left: 16,
+                      right: 16,
+                      top: 5,
+                      bottom: 8,
+                    ),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          entry.formattedTime,
-                          style: TextStyle(
-                            color: entry.isRunning
-                                ? color
-                                : themeColor.onSurface(context),
-                            fontSize: 34,
-                            fontWeight: FontWeight.w300,
-                            letterSpacing: 2,
-                            fontFeatures: const [FontFeature.tabularFigures()],
+                        Expanded(
+                          child: Text(
+                            entry.formattedTime,
+                            style: TextStyle(
+                              color: themeColor.onPrimary(context),
+                              fontSize: 34,
+                              fontWeight: FontWeight.w300,
+                              letterSpacing: 2,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
                           ),
                         ),
-
-                        const Spacer(),
-                        const SizedBox(width: 5),
-
-                        Row(
-                          children: [
-                            if (entry.isRunning) ...[
-                              CircleBtn(
-                                icon: Icons.flag_outlined,
-                                color: color,
-                                iconColor: themeColor.onPrimary(context),
-                                onTap: () => provider.addLap(entry.id),
-                                tooltip: 'Lap',
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Row(
+                      children: [
+                        if (entry.laps.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(left: 16),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
                               ),
-                            ],
-
-                            const SizedBox(width: 5),
-                            CircleBtn(
-                              icon: entry.isRunning
-                                  ? Icons.pause_rounded
-                                  : Icons.play_arrow_rounded,
-                              color: color,
-                              iconColor: themeColor.onPrimary(context),
-                              onTap: () {
-                                if (entry.isRunning) {
-                                  provider.pause(entry.id);
-                                } else {
-                                  provider.start(entry.id);
-                                }
-                              },
+                              decoration: BoxDecoration(
+                                color: color,
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(color: color),
+                              ),
+                              child: Text(
+                                '${entry.laps.length} lap${entry.laps.length == 1 ? '' : 's'}',
+                                style: TextStyle(
+                                  color: themeColor.onPrimary(context),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
                             ),
-                            const SizedBox(width: 5),
-                            CircleBtn(
-                              icon: Icons.refresh_rounded,
-                              color: themeColor.secondary(context),
-                              iconColor: themeColor.onSurface(context),
-                              onTap: () => provider.reset(entry.id),
-                              small: true,
+                          ),
+                        if (entry.name.trim().isNotEmpty)
+                          Flexible(
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 16),
+                              child: Text(
+                                entry.name,
+                                maxLines: 1,
+                                style: TextStyle(
+                                  color: themeColor.onSurface(context),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                          ],
-                        ),
+                          ),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-
-            if (entry.laps.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(left: 16, bottom: 16),
-                child: GestureDetector(
-                  onTap: () => setState(() => _showLaps = !_showLaps),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: color,
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: color),
-                    ),
-                    child: Text(
-                      '${entry.laps.length} lap${entry.laps.length == 1 ? '' : 's'}',
-                      style: TextStyle(
-                        color: themeColor.onPrimary(context),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-            // Laps section
-            if (_showLaps && entry.laps.isNotEmpty) ...[
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 20,
-                ),
-                color: themeColor.surface(context),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      width: 50,
-                      child: Text(
-                        'Lap',
-                        style: TextStyle(
-                          color: themeColor.onSurface(context).withAlpha(150),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    SizedBox(
-                      width: 80,
-                      child: Text(
-                        'Lap Time',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: themeColor.onSurface(context).withAlpha(150),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    SizedBox(
-                      width: 80,
-                      child: Text(
-                        'Total',
-                        textAlign: TextAlign.end,
-                        style: TextStyle(
-                          color: themeColor.onSurface(context).withAlpha(150),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              Container(
-                color: themeColor.surface(context),
-                child: Column(
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 300,
-                        height: 1,
-                        color: themeColor.onSurface(context).withAlpha(100),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              Container(
-                constraints: const BoxConstraints(maxHeight: 200),
-                color: themeColor.surface(context),
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  reverse: true,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  itemCount: entry.laps.length,
-                  itemBuilder: (context, i) {
-                    final lap = entry.laps[entry.laps.length - 1 - i];
-                    final isFastest =
-                        entry.laps.isNotEmpty &&
-                        lap.lapMilliseconds ==
-                            entry.laps
-                                .map((l) => l.lapMilliseconds)
-                                .reduce((a, b) => a < b ? a : b);
-                    final isSlowest =
-                        entry.laps.length > 1 &&
-                        lap.lapMilliseconds ==
-                            entry.laps
-                                .map((l) => l.lapMilliseconds)
-                                .reduce((a, b) => a > b ? a : b);
-
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 6,
-                        horizontal: 16,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            width: 50,
-                            child: Text(
-                              lap.lapNumber.toString(),
-                              style: TextStyle(
-                                color: themeColor.onSurface(context),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                          SizedBox(width: 10),
-                          SizedBox(
-                            width: 80,
-                            child: Text(
-                              lap.formattedLap,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: isFastest && entry.laps.length > 1
-                                    ? Colors.green
-                                    : isSlowest
-                                    ? themeColor.error(context)
-                                    : themeColor.onSurface(context),
-                                fontSize: 13,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          SizedBox(width: 10),
-                          SizedBox(
-                            width: 80,
-                            child: Text(
-                              lap.formattedTotal,
-                              textAlign: TextAlign.end,
-                              style: TextStyle(
-                                color: themeColor.onSurface(context),
-                                fontSize: 12,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
+            Positioned(
+              top: 0,
+              bottom: 0,
+              right: 16,
+              child: Center(
+                child: CircleBtn(
+                  icon: entry.isRunning
+                      ? Icons.pause_rounded
+                      : Icons.play_arrow_rounded,
+                  color: color.withOpacity(0.2),
+                  iconColor: color,
+                  onTap: () {
+                    if (entry.isRunning) {
+                      provider.pause(entry.id);
+                    } else {
+                      provider.start(entry.id);
+                    }
                   },
                 ),
               ),
-            ],
+            ),
           ],
         ),
+      ),
+    );
+  }
+
+  void _showEditSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => AddStopwatchSheet(existing: widget.entry),
+    );
+  }
+
+  void _openStopwatchScreen(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StopwatchDetailScreen(entry: widget.entry),
       ),
     );
   }
