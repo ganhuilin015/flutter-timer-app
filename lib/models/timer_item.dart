@@ -85,26 +85,4 @@ class TimerItem extends HiveObject {
     if (m > 0) return '${m}m ${s}s';
     return '${s}s';
   }
-
-  TimerItem copyWith({
-    String? id,
-    String? name,
-    int? totalSeconds,
-    int? remainingSeconds,
-    TimerStatus? status,
-    String? color,
-    String? soundFile,
-    DateTime? endTime,
-  }) {
-    return TimerItem(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      totalSeconds: totalSeconds ?? this.totalSeconds,
-      remainingSeconds: remainingSeconds ?? this.remainingSeconds,
-      status: status ?? this.status,
-      color: color ?? this.color,
-      soundFile: soundFile ?? this.soundFile,
-      endTime: endTime ?? this.endTime,
-    );
-  }
 }

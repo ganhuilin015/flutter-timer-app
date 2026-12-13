@@ -20,8 +20,8 @@ class CircleBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = small ? 32.0 : 50.0;
-    final iconSize = small ? 18.0 : 30.0;
+    final size = small ? 32.0 : 54.0;
+    final iconSize = small ? 18.0 : 34.0;
 
     final btn = GestureDetector(
       onTap: onTap,

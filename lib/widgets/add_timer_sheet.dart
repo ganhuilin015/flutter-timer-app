@@ -3,11 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:timer/providers/theme_provider.dart';
 import 'package:timer/utils/show_top_message.dart';
-import 'package:timer/widgets/color_picker.dart';
 import 'package:uuid/uuid.dart';
 import '../models/timer_item.dart';
 import '../providers/timer_provider.dart';
-import 'color_utils.dart';
 
 class AddTimerSheet extends StatefulWidget {
   final TimerItem? existing;
@@ -22,14 +20,12 @@ class _AddTimerSheetState extends State<AddTimerSheet> {
   late TextEditingController _hoursCtrl;
   late TextEditingController _minutesCtrl;
   late TextEditingController _secondsCtrl;
-  late String _selectedColor;
 
   @override
   void initState() {
     super.initState();
     final e = widget.existing;
     _nameCtrl = TextEditingController(text: e?.name ?? '');
-    _selectedColor = e?.color ?? kPaletteColors[0];
     final total = e?.totalSeconds ?? 0;
     _hoursCtrl = TextEditingController(
       text: e != null ? (total ~/ 3600).toString() : '',
@@ -72,7 +68,6 @@ class _AddTimerSheetState extends State<AddTimerSheet> {
         widget.existing!.id,
         name: name,
         totalSeconds: total,
-        color: _selectedColor,
       );
     } else {
       provider.addTimer(
@@ -80,7 +75,6 @@ class _AddTimerSheetState extends State<AddTimerSheet> {
           id: const Uuid().v4(),
           name: name,
           totalSeconds: total,
-          color: _selectedColor,
         ),
       );
     }
@@ -176,20 +170,6 @@ class _AddTimerSheetState extends State<AddTimerSheet> {
             ],
           ),
           const SizedBox(height: 20),
-          // Color picker
-          Text(
-            'Color',
-            style: TextStyle(
-              color: color.onSurface(context),
-              fontSize: 13,
-              letterSpacing: 0.5,
-            ),
-          ),
-          const SizedBox(height: 10),
-          ColorPicker(
-            selected: _selectedColor,
-            onChanged: (c) => setState(() => _selectedColor = c),
-          ),
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,

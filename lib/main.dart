@@ -48,7 +48,7 @@ void main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.dark,
     ),
   );
 
@@ -88,30 +88,28 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => SoundProvider()),
         ChangeNotifierProvider(
-          create: (context) => TimerProvider(
-            Provider.of<SoundProvider>(context, listen: false),
-          ),
+          create: (context) =>
+              TimerProvider(Provider.of<SoundProvider>(context, listen: false)),
         ),
         ChangeNotifierProvider(create: (_) => StopwatchProvider()),
         ChangeNotifierProvider(
-          create: (context) => AlarmProvider(
-            Provider.of<SoundProvider>(context, listen: false),
-          ),
+          create: (context) =>
+              AlarmProvider(Provider.of<SoundProvider>(context, listen: false)),
         ),
         ChangeNotifierProvider(create: (_) => WorldClockProvider()),
       ],
 
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, child) {
-           return GlobalAlertListener( 
+          return GlobalAlertListener(
             timerProvider: Provider.of<TimerProvider>(context, listen: false),
             alarmProvider: Provider.of<AlarmProvider>(context, listen: false),
             child: MaterialApp(
               title: 'Chrono',
               debugShowCheckedModeBanner: false,
               navigatorKey: navigatorKey,
-              theme: AppTheme.light,
-              darkTheme: AppTheme.dark,
+              theme: AppTheme.light(themeProvider.seedColor),
+              darkTheme: AppTheme.dark(themeProvider.seedColor),
               themeMode: themeProvider.themeMode,
               home: const HomeScreen(),
             ),

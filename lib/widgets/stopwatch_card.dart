@@ -4,7 +4,7 @@ import 'package:timer/providers/theme_provider.dart';
 import 'package:timer/widgets/circle_button.dart';
 import '../models/stopwatch_entry.dart';
 import '../providers/stopwatch_provider.dart';
-import 'color_utils.dart';
+import '../utils/color_utils.dart';
 
 class StopwatchCard extends StatefulWidget {
   final StopwatchEntry entry;
@@ -41,9 +41,7 @@ class _StopwatchCardState extends State<StopwatchCard> {
       ),
       onDismissed: (_) => provider.removeStopwatch(entry.id),
       child: Container(
-        padding: const EdgeInsets.symmetric(
-          vertical: 10, 
-        ),
+        padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
           color: themeColor.secondary(context),
           borderRadius: BorderRadius.circular(12),
@@ -52,18 +50,18 @@ class _StopwatchCardState extends State<StopwatchCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (entry.name.trim().isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 12, left: 20, right: 16),
-              child: Text(
-                entry.name,
-                style: TextStyle(
-                  color: themeColor.onSurface(context),
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
+              Padding(
+                padding: const EdgeInsets.only(top: 12, left: 20, right: 16),
+                child: Text(
+                  entry.name,
+                  style: TextStyle(
+                    color: themeColor.onSurface(context),
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
-                overflow: TextOverflow.ellipsis,
               ),
-            ),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
@@ -134,35 +132,34 @@ class _StopwatchCardState extends State<StopwatchCard> {
             ),
 
             if (entry.laps.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(left: 16, bottom: 16),
-              child: GestureDetector(
-                onTap: () => setState(() => _showLaps = !_showLaps),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: color,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: color),
-                  ),
-                  child: Text(
-                    '${entry.laps.length} lap${entry.laps.length == 1 ? '' : 's'}',
-                    style: TextStyle(
-                      color: themeColor.onPrimary(context),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
+              Padding(
+                padding: const EdgeInsets.only(left: 16, bottom: 16),
+                child: GestureDetector(
+                  onTap: () => setState(() => _showLaps = !_showLaps),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: color,
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: color),
+                    ),
+                    child: Text(
+                      '${entry.laps.length} lap${entry.laps.length == 1 ? '' : 's'}',
+                      style: TextStyle(
+                        color: themeColor.onPrimary(context),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
 
             // Laps section
             if (_showLaps && entry.laps.isNotEmpty) ...[
-
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -177,9 +174,7 @@ class _StopwatchCardState extends State<StopwatchCard> {
                       child: Text(
                         'Lap',
                         style: TextStyle(
-                          color: themeColor
-                              .onSurface(context)
-                              .withAlpha(150),
+                          color: themeColor.onSurface(context).withAlpha(150),
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -192,9 +187,7 @@ class _StopwatchCardState extends State<StopwatchCard> {
                         'Lap Time',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: themeColor
-                              .onSurface(context)
-                              .withAlpha(150),
+                          color: themeColor.onSurface(context).withAlpha(150),
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -207,8 +200,7 @@ class _StopwatchCardState extends State<StopwatchCard> {
                         'Total',
                         textAlign: TextAlign.end,
                         style: TextStyle(
-                          color: themeColor
-                              .onSurface(context).withAlpha(150),
+                          color: themeColor.onSurface(context).withAlpha(150),
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -260,7 +252,10 @@ class _StopwatchCardState extends State<StopwatchCard> {
                                 .reduce((a, b) => a > b ? a : b);
 
                     return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 6,
+                        horizontal: 16,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -285,10 +280,12 @@ class _StopwatchCardState extends State<StopwatchCard> {
                                 color: isFastest && entry.laps.length > 1
                                     ? Colors.green
                                     : isSlowest
-                                        ? themeColor.error(context)
-                                        : themeColor.onSurface(context),
+                                    ? themeColor.error(context)
+                                    : themeColor.onSurface(context),
                                 fontSize: 13,
-                                fontFeatures: const [FontFeature.tabularFigures()],
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -302,7 +299,9 @@ class _StopwatchCardState extends State<StopwatchCard> {
                               style: TextStyle(
                                 color: themeColor.onSurface(context),
                                 fontSize: 12,
-                                fontFeatures: const [FontFeature.tabularFigures()],
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
                               ),
                             ),
                           ),

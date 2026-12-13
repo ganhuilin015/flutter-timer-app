@@ -5,7 +5,7 @@ import 'package:timer/widgets/color_picker.dart';
 import 'package:uuid/uuid.dart';
 import '../models/stopwatch_entry.dart';
 import '../providers/stopwatch_provider.dart';
-import 'color_utils.dart';
+import '../utils/color_utils.dart';
 
 class AddStopwatchSheet extends StatefulWidget {
   const AddStopwatchSheet({super.key});

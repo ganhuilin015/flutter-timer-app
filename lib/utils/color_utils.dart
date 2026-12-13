@@ -21,4 +21,5 @@ const List<String> kPaletteColors = [
   '#AED581',
   '#FF8A65',
   '#BA68C8',
+  '#3B82F6'
 ];

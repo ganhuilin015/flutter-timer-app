@@ -5,7 +5,7 @@ import 'package:timer/widgets/color_picker.dart';
 import 'package:uuid/uuid.dart';
 import '../models/alarm_item.dart';
 import '../providers/alarm_provider.dart';
-import 'color_utils.dart';
+import '../utils/color_utils.dart';
 
 class AddAlarmSheet extends StatefulWidget {
   final AlarmItem? existing;

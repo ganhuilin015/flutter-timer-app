@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:timer/providers/sound_provider.dart';
 import 'package:timer/providers/theme_provider.dart';
 import 'package:timer/screens/sound_screen.dart';
+import 'package:timer/screens/theme_color_screen.dart';
 import 'package:timer/services/permission_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -21,7 +22,9 @@ class SettingsScreen extends StatelessWidget {
     }
 
     Future<void> openTOS() async {
-      final url = Uri.parse('https://ganhuilin015.github.io/timer-legal/tos.html');
+      final url = Uri.parse(
+        'https://ganhuilin015.github.io/timer-legal/tos.html',
+      );
       await launchUrl(url, mode: LaunchMode.externalApplication);
     }
 
@@ -47,14 +50,42 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(
-                    isDark ? Icons.dark_mode : Icons.light_mode,
-                  ),
-                  title: Text(
-                    isDark ? 'Dark Mode' : 'Light Mode',
-                  ),
+                  leading: Icon(isDark ? Icons.dark_mode : Icons.light_mode),
+                  title: Text(isDark ? 'Dark Mode' : 'Light Mode'),
                   onTap: () {
                     theme.toggleTheme(!isDark);
+                  },
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 20),
+          _sectionTitle('Color theme'),
+
+          Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+            elevation: 0,
+            color: theme.secondary(context),
+            child: Column(
+              children: [
+                ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: theme.seedColor,
+                    radius: 14,
+                  ),
+                  title: const Text('Theme color'),
+                  subtitle: const Text('Choose an accent color'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ThemeColorScreen(),
+                      ),
+                    );
                   },
                 ),
               ],
@@ -81,9 +112,8 @@ class SettingsScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const SoundPickerScreen(
-                          type: SoundType.alarm,
-                        ),
+                        builder: (_) =>
+                            const SoundPickerScreen(type: SoundType.alarm),
                       ),
                     );
                   },
@@ -92,7 +122,6 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
 
-          
           Card(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -110,9 +139,8 @@ class SettingsScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const SoundPickerScreen(
-                          type: SoundType.timer,
-                        ),
+                        builder: (_) =>
+                            const SoundPickerScreen(type: SoundType.timer),
                       ),
                     );
                   },
@@ -144,13 +172,13 @@ class SettingsScreen extends StatelessWidget {
                   children: [
                     ListTile(
                       leading: Icon(
-                        notifGranted ? Icons.notifications_active : Icons.notifications_off,
+                        notifGranted
+                            ? Icons.notifications_active
+                            : Icons.notifications_off,
                         color: theme.onSecondary(context),
                       ),
                       title: const Text('Notifications'),
-                      subtitle: Text(
-                        notifGranted ? 'Enabled' : 'Disabled',
-                      ),
+                      subtitle: Text(notifGranted ? 'Enabled' : 'Disabled'),
                     ),
 
                     ListTile(
@@ -159,9 +187,7 @@ class SettingsScreen extends StatelessWidget {
                         color: theme.onSecondary(context),
                       ),
                       title: const Text('Location'),
-                      subtitle: Text(
-                        locationGranted ? 'Enabled' : 'Disabled',
-                      ),
+                      subtitle: Text(locationGranted ? 'Enabled' : 'Disabled'),
                     ),
 
                     ListTile(

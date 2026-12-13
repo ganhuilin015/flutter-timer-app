@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:timer/widgets/color_utils.dart';
+import 'package:timer/utils/color_utils.dart';
 
 class ColorPicker extends StatelessWidget {
   final String selected;
@@ -37,12 +37,7 @@ class ColorPicker extends StatelessWidget {
                   ? Border.all(color: Colors.white, width: 3)
                   : null,
               boxShadow: isSelected
-                  ? [
-                      BoxShadow(
-                        color: color.withAlpha(150),
-                        blurRadius: 8,
-                      )
-                    ]
+                  ? [BoxShadow(color: color.withAlpha(150), blurRadius: 8)]
                   : null,
             ),
             child: isSelected

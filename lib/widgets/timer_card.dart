@@ -1,147 +1,122 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:timer/providers/theme_provider.dart';
+import 'package:timer/widgets/action_card_shell.dart';
 import 'package:timer/widgets/circle_button.dart';
 import '../models/timer_item.dart';
 import '../providers/timer_provider.dart';
-import 'color_utils.dart';
+import '../screens/timer_detail_screen.dart';
 import 'add_timer_sheet.dart';
 
 class TimerCard extends StatelessWidget {
   final TimerItem timer;
+
   const TimerCard({super.key, required this.timer});
 
   @override
   Widget build(BuildContext context) {
-    final color = hexToColor(timer.color);
     final provider = context.read<TimerProvider>();
-    final themeColor = context.watch<ThemeProvider>();
+    final theme = context.watch<ThemeProvider>();
+    final primary = theme.primary(context);
 
-    return Dismissible(
-      key: ValueKey(timer.id),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        decoration: BoxDecoration(
-          color: themeColor.error(context),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Icon(
-          Icons.delete_outline_rounded,
-          color: themeColor.onError(context),
-        ),
-      ),
-      onDismissed: (_) => provider.removeTimer(timer.id),
-      child: GestureDetector(
-        onTap: () => _showEditSheet(context),
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            vertical: 10, 
-          ),
-          decoration: BoxDecoration(
-            color: themeColor.secondary(context),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (timer.name.trim().isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 12, left: 16, right: 16),
-                child: Text(
-                  timer.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: themeColor.onSurface(context),
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            timer.formattedTime,
-                            style: TextStyle(
-                              color: timer.isFinished
-                                  ? themeColor.error(context)
-                                  : timer.isRunning
-                                  ? color
-                                  : themeColor.onSurface(context),
-                              fontSize: 30,
-                              fontWeight: FontWeight.w300,
-                              letterSpacing: 2,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
-                          ),
-
-                          const SizedBox(width: 8),
-
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 6),
-                            child: Text(
-                              '/ ${timer.formattedTotal}',
-                              style: TextStyle(
-                                color: themeColor.onSurface(context),
-                                fontSize: 12,
-                              ),
-                            ),
-                          ),
-
-                          const Spacer(),
-                          const SizedBox(width: 10),
-
-                          Row(
-                            children: [
-                              CircleBtn(
-                                icon: timer.isRunning
-                                    ? Icons.pause_rounded
-                                    : Icons.play_arrow_rounded,
-                                color: color,
-                                iconColor: themeColor.onPrimary(context),
-                                onTap: () {
-                                  if (timer.isRunning) {
-                                    provider.pauseTimer(timer.id);
-                                  } 
-                                  else if (timer.isFinished) {
-                                    provider.resetTimer(timer.id);
-                                    provider.startTimer(timer.id);
-                                  } 
-                                  else {
-                                    provider.startTimer(timer.id);
-                                  }
-                                }
-                              ),
-                              const SizedBox(width: 5),
-                              CircleBtn(
-                                icon: Icons.refresh_rounded,
-                                color: themeColor.secondary(context),
-                                iconColor: themeColor.onSurface(context),
-                                onTap: () => provider.resetTimer(timer.id),
-                                small: true,
-                              ),
-                            ],
-                          ),
-                        ],
+    return ActionCardShell(
+      itemId: timer.id,
+      onEdit: () => _showEditSheet(context),
+      onDelete: () => provider.removeTimer(timer.id),
+      onTap: () => _openTimerScreen(context),
+      cardColor: timer.isRunning
+          ? theme.seedColor.withOpacity(0.1)
+          : theme.secondary(context),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 100,
+              height: 100,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox.expand(
+                    child: CircularProgressIndicator(
+                      value: timer.progress.clamp(0.0, 1.0).toDouble(),
+                      strokeWidth: 6,
+                      strokeCap: StrokeCap.round,
+                      backgroundColor: theme.outline(context).withOpacity(0.25),
+                      valueColor: AlwaysStoppedAnimation<Color>(
+                        timer.isRunning
+                            ? primary
+                            : timer.isFinished
+                                ? Colors.transparent
+                                : theme.outline(context).withOpacity(0.25),
                       ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        timer.formattedTime,
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(color: theme.onSurface(context)),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(
+                  top: 12,
+                  left: 16,
+                  right: 16,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (timer.name.trim().isNotEmpty)
+                      Text(
+                        timer.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.bodyLarge
+                            ?.copyWith(color: theme.onSurface(context)),
+                      ),
+                    const SizedBox(height: 5),
+                    Text(
+                      timer.formattedTotal,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: theme.onSurface(context).withOpacity(0.6),
+                          ),
                     ),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+            CircleBtn(
+              icon: timer.isRunning
+                  ? Icons.pause_rounded
+                  : Icons.play_arrow_rounded,
+              color: primary.withOpacity(0.2),
+              iconColor: primary,
+              onTap: () {
+                if (timer.isRunning) {
+                  provider.pauseTimer(timer.id);
+                } else if (timer.isFinished) {
+                  provider.resetTimer(timer.id);
+                  provider.startTimer(timer.id);
+                } else {
+                  provider.startTimer(timer.id);
+                }
+              },
+            ),
+          ],
         ),
       ),
     );
@@ -155,5 +130,12 @@ class TimerCard extends StatelessWidget {
       builder: (_) => AddTimerSheet(existing: timer),
     );
   }
-}
 
+  void _openTimerScreen(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TimerDetailScreen(timerId: timer.id),
+      ),
+    );
+  }
+}

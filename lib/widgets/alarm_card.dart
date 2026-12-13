@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:timer/providers/theme_provider.dart';
 import '../models/alarm_item.dart';
 import '../providers/alarm_provider.dart';
-import 'color_utils.dart';
+import '../utils/color_utils.dart';
 import 'add_alarm_sheet.dart';
 
 class AlarmCard extends StatelessWidget {
