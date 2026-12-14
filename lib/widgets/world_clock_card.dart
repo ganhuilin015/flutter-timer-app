@@ -27,7 +27,6 @@ class WorldClockCard extends StatelessWidget {
       onDelete: () => provider.removeClock(clock.id),
       cardColor: theme.secondary(context),
       borderRadius: BorderRadius.circular(16),
-      actionExtentRatio: 0.25,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(

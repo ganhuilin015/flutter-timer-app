@@ -50,7 +50,7 @@ class _ActionCardShellState extends State<ActionCardShell>
       endActionPane: ActionPane(
         motion: const BehindMotion(),
         extentRatio: widget.actionExtentRatio *
-            (widget.onEdit == null ? 0.55 : 1),
+            (widget.onEdit == null ? 0.5 : 1),
         children: [
           if (widget.onEdit != null)
             CustomSlidableAction(
