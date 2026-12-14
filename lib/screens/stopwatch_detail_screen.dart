@@ -15,9 +15,7 @@ class StopwatchDetailScreen extends StatelessWidget {
     final provider = context.watch<StopwatchProvider>();
     final theme = context.watch<ThemeProvider>();
     final accent = theme.primary(context);
-    final runningTextColor = entry.isRunning
-        ? theme.onPrimary(context)
-        : theme.onSurface(context);
+    final runningTextColor = theme.onSurface(context);
     final lastLapTotal = entry.laps.isEmpty
         ? 0
         : entry.laps.last.totalMilliseconds;

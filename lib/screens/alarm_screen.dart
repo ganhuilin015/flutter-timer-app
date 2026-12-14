@@ -80,7 +80,6 @@ class _AlarmScreenState extends State<AlarmScreen> {
           floatingActionButtonLocation: AppFloatingActionButton.location,
           floatingActionButton: AppFloatingActionButton(
             onPressed: () => _showAddSheet(),
-            tooltip: 'Add alarm',
           ),
         );
       },

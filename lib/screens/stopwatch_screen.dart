@@ -78,7 +78,6 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
           floatingActionButtonLocation: AppFloatingActionButton.location,
           floatingActionButton: AppFloatingActionButton(
             onPressed: () => _showAddSheet(context),
-            tooltip: 'Add stopwatch',
           ),
         );
       },

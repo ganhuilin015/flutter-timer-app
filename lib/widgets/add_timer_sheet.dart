@@ -130,6 +130,7 @@ class _AddTimerSheetState extends State<AddTimerSheet> {
             ),
             style: TextStyle(color: color.onSurface(context)),
             textCapitalization: TextCapitalization.words,
+            autofocus: true,
           ),
           const SizedBox(height: 20),
           // Duration pickers
@@ -214,6 +215,15 @@ class _DurationField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
         labelStyle: const TextStyle(fontSize: 11),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: color.outline(context)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: color.primary(context), width: 2),
+        ),
       ),
       style: TextStyle(
         color: color.primary(context),

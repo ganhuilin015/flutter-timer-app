@@ -75,7 +75,6 @@ class WorldClockScreen extends StatelessWidget {
           floatingActionButtonLocation: AppFloatingActionButton.location,
           floatingActionButton: AppFloatingActionButton(
             onPressed: () => _showAddSheet(context),
-            tooltip: 'Add city',
           ),
         );
       },

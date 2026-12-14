@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:timer/providers/theme_provider.dart';
+
 class AlertData {
   final String title;
   final String subtitle;
   final IconData icon;
 
-  AlertData({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-  });
+  AlertData({required this.title, required this.subtitle, required this.icon});
 }
 
 class FullScreenAlert extends StatefulWidget {
@@ -41,43 +38,45 @@ class _FullScreenAlertState extends State<FullScreenAlert> {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 150),
-              child: SizedBox.expand (
-                child: Column (
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Icon(
-                    widget.data.icon,
-                    size: 80,
-                    color: themeColor.onPrimary(context),
-                  ),
-
-                  const SizedBox(height: 30),
-
-                  Text(
-                    widget.data.title,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
+              child: SizedBox.expand(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Icon(
+                      widget.data.icon,
+                      size: 80,
                       color: themeColor.onPrimary(context),
                     ),
-                  ),
 
-                  const SizedBox(height: 16),
-
-                  Text(
-                    widget.data.subtitle,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 50,
-                      fontWeight: FontWeight.w300,
-                      color: themeColor.onPrimary(context),
+                    const SizedBox(height: 30),
+                    Padding(
+                      padding: EdgeInsets.all(20),
+                      child: Text(
+                        widget.data.title,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: themeColor.onPrimary(context),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+
+                    const SizedBox(height: 16),
+
+                    Text(
+                      widget.data.subtitle,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 50,
+                        fontWeight: FontWeight.w300,
+                        color: themeColor.onPrimary(context),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
 
             Align(
               alignment: Alignment.bottomCenter,

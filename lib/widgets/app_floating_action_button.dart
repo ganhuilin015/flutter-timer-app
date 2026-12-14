@@ -4,13 +4,11 @@ import 'package:timer/providers/theme_provider.dart';
 
 class AppFloatingActionButton extends StatelessWidget {
   final VoidCallback onPressed;
-  final String tooltip;
   final IconData icon;
 
   const AppFloatingActionButton({
     super.key,
     required this.onPressed,
-    required this.tooltip,
     this.icon = Icons.add_rounded,
   });
 
@@ -20,14 +18,26 @@ class AppFloatingActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.watch<ThemeProvider>();
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final size = screenWidth < 360
+        ? 56.0
+        : screenWidth < 600
+        ? 64.0
+        : 72.0;
 
-    return FloatingActionButton(
-      onPressed: onPressed,
-      tooltip: tooltip,
-      shape: const CircleBorder(),
-      backgroundColor: theme.primary(context),
-      foregroundColor: theme.onPrimary(context),
-      child: Icon(icon),
+    final fabTheme = Theme.of(context).floatingActionButtonTheme.copyWith(
+      sizeConstraints: BoxConstraints.tightFor(width: size, height: size),
+    );
+
+    return Theme(
+      data: Theme.of(context).copyWith(floatingActionButtonTheme: fabTheme),
+      child: FloatingActionButton(
+        onPressed: onPressed,
+        shape: const CircleBorder(),
+        backgroundColor: theme.primary(context),
+        foregroundColor: theme.onPrimary(context),
+        child: Icon(icon),
+      ),
     );
   }
 }
@@ -37,7 +47,9 @@ class _LowerCenterFabLocation extends FloatingActionButtonLocation {
 
   @override
   Offset getOffset(ScaffoldPrelayoutGeometry scaffoldGeometry) {
-    return FloatingActionButtonLocation.centerFloat.getOffset(scaffoldGeometry) +
+    return FloatingActionButtonLocation.centerFloat.getOffset(
+          scaffoldGeometry,
+        ) +
         const Offset(0, 10);
   }
 }

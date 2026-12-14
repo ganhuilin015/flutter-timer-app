@@ -86,7 +86,6 @@ class AppTheme {
       ),
 
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        sizeConstraints: const BoxConstraints.tightFor(width: 64, height: 64),
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         elevation: 2,

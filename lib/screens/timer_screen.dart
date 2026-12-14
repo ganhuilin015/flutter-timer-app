@@ -74,7 +74,6 @@ class _TimerScreenState extends State<TimerScreen> {
           floatingActionButtonLocation: AppFloatingActionButton.location,
           floatingActionButton: AppFloatingActionButton(
             onPressed: () => _showAddSheet(context),
-            tooltip: 'Add timer',
           ),
         );
       },
