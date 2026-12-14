@@ -55,7 +55,7 @@ class _StopwatchCardState extends State<StopwatchCard> {
                           child: Text(
                             entry.formattedTime,
                             style: TextStyle(
-                              color: themeColor.onPrimary(context),
+                              color: themeColor.onSurface(context),
                               fontSize: 34,
                               fontWeight: FontWeight.w300,
                               letterSpacing: 2,

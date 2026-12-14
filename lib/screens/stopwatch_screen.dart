@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:timer/providers/theme_provider.dart';
 import 'package:timer/widgets/empty_state.dart';
 import 'package:timer/widgets/native_ad.dart';
+import 'package:timer/widgets/app_floating_action_button.dart';
 
 import '../providers/stopwatch_provider.dart';
 import '../widgets/stopwatch_card.dart';
@@ -74,17 +75,11 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
             ),
           ),
 
-          floatingActionButton:
-              FloatingActionButton(
-                onPressed:
-                    () => _showAddSheet(context),
-                backgroundColor:
-                    color.primary(context),
-                child:
-                    const Icon(
-                      Icons.add_rounded,
-                    ),
-              ),
+          floatingActionButtonLocation: AppFloatingActionButton.location,
+          floatingActionButton: AppFloatingActionButton(
+            onPressed: () => _showAddSheet(context),
+            tooltip: 'Add stopwatch',
+          ),
         );
       },
     );

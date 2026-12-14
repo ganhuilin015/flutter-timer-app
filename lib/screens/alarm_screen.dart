@@ -4,6 +4,7 @@ import 'package:timer/models/alarm_item.dart';
 import 'package:timer/providers/theme_provider.dart';
 import 'package:timer/widgets/empty_state.dart';
 import 'package:timer/widgets/native_ad.dart';
+import 'package:timer/widgets/app_floating_action_button.dart';
 import '../providers/alarm_provider.dart';
 import '../widgets/alarm_card.dart';
 import '../widgets/add_alarm_sheet.dart';
@@ -76,10 +77,10 @@ class _AlarmScreenState extends State<AlarmScreen> {
               ],
             ),
           ),
-          floatingActionButton: FloatingActionButton(
+          floatingActionButtonLocation: AppFloatingActionButton.location,
+          floatingActionButton: AppFloatingActionButton(
             onPressed: () => _showAddSheet(),
-            backgroundColor: themeColor.primary(context),
-            child: const Icon(Icons.add_rounded),
+            tooltip: 'Add alarm',
           ),
         );
       },

@@ -59,7 +59,7 @@ class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         height: 76,
         backgroundColor: colorScheme.surface,
-        indicatorColor: colorScheme.secondary,
+        indicatorColor: colorScheme.primary.withOpacity(0.25),
         elevation: 0,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
 
@@ -69,7 +69,7 @@ class AppTheme {
 
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return IconThemeData(color: colorScheme.onSecondary, size: 24);
+            return IconThemeData(color: colorScheme.onSurface, size: 24);
           }
 
           return IconThemeData(color: colorScheme.onSurface, size: 24);
@@ -86,6 +86,7 @@ class AppTheme {
       ),
 
       floatingActionButtonTheme: FloatingActionButtonThemeData(
+        sizeConstraints: const BoxConstraints.tightFor(width: 64, height: 64),
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         elevation: 2,

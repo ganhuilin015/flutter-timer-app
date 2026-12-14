@@ -4,6 +4,7 @@ import 'package:timer/providers/theme_provider.dart';
 import 'package:timer/widgets/empty_state.dart';
 import 'package:timer/widgets/local_time_card.dart';
 import 'package:timer/widgets/native_ad.dart';
+import 'package:timer/widgets/app_floating_action_button.dart';
 
 import '../providers/world_clock_provider.dart';
 import '../models/world_clock_entry.dart';
@@ -71,10 +72,10 @@ class WorldClockScreen extends StatelessWidget {
             ),
           ),
 
-          floatingActionButton: FloatingActionButton(
+          floatingActionButtonLocation: AppFloatingActionButton.location,
+          floatingActionButton: AppFloatingActionButton(
             onPressed: () => _showAddSheet(context),
-            backgroundColor: color.primary(context),
-            child: const Icon(Icons.add_rounded),
+            tooltip: 'Add city',
           ),
         );
       },
