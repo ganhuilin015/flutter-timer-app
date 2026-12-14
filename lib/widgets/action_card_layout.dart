@@ -7,7 +7,7 @@ import 'package:timer/theme/app_colors.dart';
 class ActionCardShell extends StatefulWidget {
   final String itemId;
   final Widget child;
-  final VoidCallback onEdit;
+  final VoidCallback? onEdit;
   final VoidCallback onDelete;
   final VoidCallback? onTap;
   final Color? cardColor;
@@ -18,7 +18,7 @@ class ActionCardShell extends StatefulWidget {
     super.key,
     required this.itemId,
     required this.child,
-    required this.onEdit,
+    this.onEdit,
     required this.onDelete,
     this.onTap,
     this.cardColor,
@@ -49,18 +49,20 @@ class _ActionCardShellState extends State<ActionCardShell>
       controller: _controller,
       endActionPane: ActionPane(
         motion: const BehindMotion(),
-        extentRatio: widget.actionExtentRatio,
+        extentRatio: widget.actionExtentRatio *
+            (widget.onEdit == null ? 0.55 : 1),
         children: [
-          CustomSlidableAction(
-            onPressed: (_) => widget.onEdit(),
-            backgroundColor: AppColors.edit,
-            foregroundColor: theme.onPrimary(context),
-            child: Icon(
-              Icons.edit_rounded,
-              size: 24,
-              color: theme.onPrimary(context),
+          if (widget.onEdit != null)
+            CustomSlidableAction(
+              onPressed: (_) => widget.onEdit!(),
+              backgroundColor: AppColors.edit,
+              foregroundColor: theme.onPrimary(context),
+              child: Icon(
+                Icons.edit_rounded,
+                size: 24,
+                color: theme.onPrimary(context),
+              ),
             ),
-          ),
           CustomSlidableAction(
             onPressed: (_) => widget.onDelete(),
             backgroundColor: theme.error(context),

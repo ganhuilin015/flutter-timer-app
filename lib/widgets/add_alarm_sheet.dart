@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:timer/providers/theme_provider.dart';
-import 'package:timer/widgets/color_picker.dart';
 import 'package:uuid/uuid.dart';
 import '../models/alarm_item.dart';
 import '../providers/alarm_provider.dart';
-import '../utils/color_utils.dart';
 
 class AddAlarmSheet extends StatefulWidget {
   final AlarmItem? existing;
@@ -20,7 +18,6 @@ class _AddAlarmSheetState extends State<AddAlarmSheet> {
   late int _hour;
   late int _minute;
   late List<bool> _repeatDays;
-  late String _selectedColor;
   bool _isEditingHour = false;
   bool _isEditingMinute = false;
 
@@ -46,7 +43,6 @@ class _AddAlarmSheetState extends State<AddAlarmSheet> {
     _repeatDays = e?.repeatDays != null
         ? List.from(e!.repeatDays)
         : List.filled(7, false);
-    _selectedColor = e?.color ?? kPaletteColors[2];
 
     _hourFocusNode.addListener(() {
       if (!_hourFocusNode.hasFocus && _isEditingHour) {
@@ -136,7 +132,7 @@ class _AddAlarmSheetState extends State<AddAlarmSheet> {
       minute: _minute,
       repeatDays: _repeatDays,
       isEnabled: widget.existing?.isEnabled ?? true,
-      color: _selectedColor,
+      color: widget.existing?.color ?? '#FF6B6B',
     );
     if (widget.existing != null) {
       provider.updateAlarm(alarm);
@@ -149,7 +145,7 @@ class _AddAlarmSheetState extends State<AddAlarmSheet> {
   @override
   Widget build(BuildContext context) {
     final isEdit = widget.existing != null;
-    final themeColor = context.read<ThemeProvider>();
+    final themeColor = context.watch<ThemeProvider>();
 
     return Container(
       decoration: BoxDecoration(
@@ -291,7 +287,7 @@ class _AddAlarmSheetState extends State<AddAlarmSheet> {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: active
-                          ? hexToColor(_selectedColor)
+                          ? themeColor.primary(context)
                           : themeColor.secondary(context),
                     ),
                     child: Column(
@@ -312,21 +308,6 @@ class _AddAlarmSheetState extends State<AddAlarmSheet> {
                   ),
                 );
               }),
-            ),
-            const SizedBox(height: 20),
-            // Color
-            Text(
-              'Color',
-              style: TextStyle(
-                color: themeColor.onSurface(context),
-                fontSize: 13,
-                letterSpacing: 0.5,
-              ),
-            ),
-            const SizedBox(height: 10),
-            ColorPicker(
-              selected: _selectedColor,
-              onChanged: (c) => setState(() => _selectedColor = c),
             ),
             const SizedBox(height: 24),
             SizedBox(
