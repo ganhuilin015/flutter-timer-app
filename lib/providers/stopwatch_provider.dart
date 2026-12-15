@@ -136,8 +136,6 @@ class StopwatchProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get anyRunning => _box.values.any((s) => s.isRunning);
-
   @override
   void dispose() {
     _ticker?.cancel();

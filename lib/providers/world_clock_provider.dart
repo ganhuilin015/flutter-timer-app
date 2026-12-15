@@ -19,20 +19,6 @@ class WorldClockProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> toggleClock(String id) async {
-    final clock = _box.get(id);
-    if (clock == null) return;
-
-    clock.isEnabled = !clock.isEnabled;
-    await clock.save();
-    notifyListeners();
-  }
-
-  Future<void> updateClock(String id, WorldClock updated) async {
-    await _box.put(id, updated);
-    notifyListeners();
-  }
-
   List<WorldClock> get sortedClocks {
     final list = _box.values.toList();
 

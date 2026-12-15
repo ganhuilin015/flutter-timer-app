@@ -9,14 +9,6 @@ class PermissionService {
     return await Permission.locationWhenInUse.isGranted;
   }
 
-  static Future<void> requestNotification() async {
-    await Permission.notification.request();
-  }
-
-  static Future<void> requestLocation() async {
-    await Permission.locationWhenInUse.request();
-  }
-
   static Future<void> openSettings() async {
     await openAppSettings();
   }

@@ -68,8 +68,6 @@ class ThemeProvider extends ChangeNotifier {
   Color background(BuildContext context) => scheme(context).surface;
   Color error(BuildContext context) => scheme(context).error;
   Color onError(BuildContext context) => scheme(context).onError;
-  Color surfaceContainer(BuildContext context) =>
-      scheme(context).surfaceContainer;
   Color outline(BuildContext context) => scheme(context).outline;
 
   void setSeedColor(String hex) {

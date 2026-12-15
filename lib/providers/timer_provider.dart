@@ -12,14 +12,10 @@ class TimerProvider extends ChangeNotifier {
   final SoundProvider soundProvider;
 
   final Box<TimerItem> _box = Hive.box<TimerItem>(boxName);
-  List<TimerItem> get timers => _box.values.toList();
 
   Timer? _ticker;
 
   final List<TimerItem> _firingQueue = [];
-
-  TimerItem? get firingTimer =>
-      _firingQueue.isNotEmpty ? _firingQueue.first : null;
 
   TimerProvider(this.soundProvider) {
     soundProvider.addListener(_onSoundChanged);
@@ -47,10 +43,6 @@ class TimerProvider extends ChangeNotifier {
     });
 
     return list;
-  }
-
-  void attachSoundProvider(SoundProvider soundProvider) {
-    soundProvider.addListenerCallback(_onSoundChanged);
   }
 
   Future<void> _onSoundChanged() async {
@@ -206,8 +198,6 @@ class TimerProvider extends ChangeNotifier {
     await timer.save();
     notifyListeners();
   }
-
-  bool get anyRunning => _box.values.any((t) => t.isRunning);
 
   int _nativeId(String uuid) => uuid.hashCode.abs() % 100000;
 

@@ -90,10 +90,6 @@ class SoundProvider extends ChangeNotifier {
     _notifySoundChanged();
   }
 
-  void addListenerCallback(VoidCallback cb) {
-    _listeners.add(cb);
-  }
-
   void _notifySoundChanged() {
     for (final cb in _listeners) {
       cb();

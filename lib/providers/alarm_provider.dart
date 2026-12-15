@@ -15,21 +15,13 @@ class AlarmProvider extends ChangeNotifier {
 
   Timer? _ticker;
 
-  AlarmItem? _firingAlarm;
   final Set<String> _firedKeys = {};
-
-  List<AlarmItem> get alarms => _box.values.toList();
-
-  AlarmItem? get firingAlarm => _firingAlarm;
 
   AlarmProvider(this.soundProvider) {
     soundProvider.addListener(_onSoundChanged);
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _checkAlarms());
   }
 
-  void attachSoundProvider(SoundProvider soundProvider) {
-    soundProvider.addListenerCallback(_onSoundChanged);
-  }
 
   List<AlarmItem> get sortedAlarms {
     final list = _box.values.toList();
@@ -71,7 +63,6 @@ class AlarmProvider extends ChangeNotifier {
 
         if (!_firedKeys.contains(key)) {
           _firedKeys.add(key);
-          _firingAlarm = alarm;
           GlobalAlertService.instance.showAlarm(alarm);
           notifyListeners();
         }
@@ -94,7 +85,6 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void dismissFiring() {
-    _firingAlarm = null;
     notifyListeners();
   }
 
