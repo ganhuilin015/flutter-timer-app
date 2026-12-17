@@ -72,9 +72,11 @@ class _TimerScreenState extends State<TimerScreen> {
             ),
           ),
           floatingActionButtonLocation: AppFloatingActionButton.location,
-          floatingActionButton: AppFloatingActionButton(
-            onPressed: () => _showAddSheet(context),
-          ),
+          floatingActionButton: timers.isEmpty
+              ? null
+              : AppFloatingActionButton(
+                  onPressed: () => _showAddSheet(context),
+                ),
         );
       },
     );

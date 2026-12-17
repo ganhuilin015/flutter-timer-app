@@ -22,6 +22,7 @@ class WorldClockScreen extends StatelessWidget {
 
     return Consumer<WorldClockProvider>(
       builder: (context, provider, _) {
+        final clocks = provider.clocks;
         return Scaffold(
           backgroundColor: color.surface(context),
           body: SafeArea(
@@ -29,13 +30,13 @@ class WorldClockScreen extends StatelessWidget {
               children: [
                 ScreenHeader(
                   title: 'WORLD',
-                  subtitle: '${provider.clocks.length} cities',
+                  subtitle: '${clocks.length} cities',
                 ),
 
                 const LocalTimeCard(),
 
                 Expanded(
-                  child: provider.clocks.isEmpty
+                  child: clocks.isEmpty
                       ? EmptyState(
                           onAdd: () => _showAddSheet(context),
                           title: 'No clocks yet',
@@ -45,10 +46,10 @@ class WorldClockScreen extends StatelessWidget {
                         )
                       : ListView.builder(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
-                          itemCount: provider.clocks.isEmpty ? 0 : provider.clocks.length + 1,
+                          itemCount: clocks.isEmpty ? 0 : clocks.length + 1,
 
                           itemBuilder: (context, i) {
-                            if (i == provider.clocks.length) {
+                            if (i == clocks.length) {
                               return const Padding(
                                 padding: EdgeInsets.only(bottom: 12),
                                 child: SizedBox(
@@ -58,7 +59,7 @@ class WorldClockScreen extends StatelessWidget {
                               );
                             }
 
-                            final WorldClock clock = provider.clocks[i];
+                            final WorldClock clock = clocks[i];
 
                             return Padding(
                               key: ValueKey(clock.id),
@@ -73,9 +74,11 @@ class WorldClockScreen extends StatelessWidget {
           ),
 
           floatingActionButtonLocation: AppFloatingActionButton.location,
-          floatingActionButton: AppFloatingActionButton(
-            onPressed: () => _showAddSheet(context),
-          ),
+          floatingActionButton: clocks.isEmpty
+              ? null
+              : AppFloatingActionButton(
+                  onPressed: () => _showAddSheet(context),
+                ),
         );
       },
     );

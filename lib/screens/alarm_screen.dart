@@ -78,9 +78,11 @@ class _AlarmScreenState extends State<AlarmScreen> {
             ),
           ),
           floatingActionButtonLocation: AppFloatingActionButton.location,
-          floatingActionButton: AppFloatingActionButton(
-            onPressed: () => _showAddSheet(),
-          ),
+          floatingActionButton: alarms.isEmpty
+              ? null
+              : AppFloatingActionButton(
+                  onPressed: () => _showAddSheet(),
+                ),
         );
       },
     );
