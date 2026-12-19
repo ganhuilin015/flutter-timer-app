@@ -129,6 +129,16 @@ Output location:
 build/app/outputs/flutter-apk/app-release.apk
 ```
 
+Install APK into phone:
+
+1. Uninstall old app: & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" uninstall com.gangangan.chrono
+2. Install with new APK: & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install -r "build\app\outputs\flutter-apk\app-release.apk"
+
+Capture crash in APK:
+
+1. & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" logcat -c
+2. & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" logcat -d -v time > chrono-crash.txt
+
 ---
 
 ## Build Android App Bundle (Google Play Store)
